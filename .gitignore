@@ -1,0 +1,7 @@
+/cache/
+/output/
+.env*
+__pycache__/
+*.pyc
+evidence.json
+*.zip
