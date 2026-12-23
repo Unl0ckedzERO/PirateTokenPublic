@@ -37,3 +37,7 @@ See [methodology and historical results](../docs/historical-trends.md), [winter 
 ## Reproduce initial export
 
 Use the historical collection and analyzer documented in the main README, then collect a separate cache over 2026-11-20–2026-12-23. Run `python rolling_watch.py --cache <recent-cache> --start 2026-11-20 --as-of 2026-12-23 --output <recent-aggregates.csv>`. Run `python export_aggregates.py --original <original-output> --winter <recent-aggregates.csv> --dest data --original-cutoff 2026-12-19 --winter-cutoff 2026-12-23` and `python monthly_summary.py --data data`. The newer rolling script emits per-category columns when available; the initial eight added rows lacked them. Provider revisions may change reproduced counts and should be reported rather than silently overwriting the archived release.
+
+### Incremental backfills and newer dates
+
+After checking source manifests and provenance, run `python merge_aggregates.py --data data --batch <aggregate-output> --publish-start YYYY-MM-DD --publish-end YYYY-MM-DD --cutoff YYYY-MM-DD`. It rejects conflicting existing observations without overwriting anything; explicitly investigate discrepancies before revising them. New short-tranche daily records leave cross-history rarity/debut fields blank. Validated missing window category counts may be enriched. Rerun the monthly summary and record the latest verified coverage in the README; preserve dated provenance and disclose gaps.
